@@ -255,4 +255,13 @@ if st.button("Predict Gate Leakage", type="primary"):
         "Na (cm⁻³)": Na,
         "Temperature (K)": Temp,
         "Nfin": Nfin,
-        "log10(Ig)": round(pred
+        "log10(Ig)": round(pred_log_ig, 4),
+        "Predicted Ig (A)": f"{pred_ig_amp:.4e}",
+        "Status": status
+    })
+
+    st.subheader("Prediction History")
+    st.dataframe(
+        pd.DataFrame(st.session_state.history),
+        use_container_width=True
+    )
